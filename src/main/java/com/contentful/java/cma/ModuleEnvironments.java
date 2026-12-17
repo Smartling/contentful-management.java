@@ -22,6 +22,7 @@ import com.contentful.java.cma.model.CMAEnvironment;
 import com.contentful.java.cma.model.CMASystem;
 import retrofit2.Retrofit;
 
+import java.util.Map;
 import java.util.concurrent.Executor;
 
 /**
@@ -197,6 +198,23 @@ public class ModuleEnvironments extends AbsModule<ServiceEnvironments> {
   public CMAArray<CMAEnvironment> fetchAll(String spaceId) {
     assertNotNull(spaceId, "spaceId");
     return service.fetchAll(spaceId).blockingFirst();
+  }
+
+  /**
+   * Fetch environments of the given space, passing query parameters such as {@code limit} and
+   * {@code skip}.
+   * <p>
+   * This method will override the configuration specified through
+   * {@link CMAClient.Builder#setSpaceId(String)}.
+   *
+   * @param spaceId space ID
+   * @param query   query parameters, for example {@code limit} and {@code skip}
+   * @return {@link CMAArray} result instance
+   * @throws IllegalArgumentException if space id is null.
+   */
+  public CMAArray<CMAEnvironment> fetchAll(String spaceId, Map<String, String> query) {
+    assertNotNull(spaceId, "spaceId");
+    return service.fetchAll(spaceId, query).blockingFirst();
   }
 
   /**

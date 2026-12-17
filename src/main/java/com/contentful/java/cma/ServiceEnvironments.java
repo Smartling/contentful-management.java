@@ -27,6 +27,9 @@ import retrofit2.http.Header;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
 import retrofit2.http.Path;
+import retrofit2.http.QueryMap;
+
+import java.util.Map;
 
 /**
  * Environments Service.
@@ -65,6 +68,12 @@ interface ServiceEnvironments {
   @GET("/spaces/{spaceId}/environments")
   Flowable<CMAArray<CMAEnvironment>> fetchAll(
       @Path("spaceId") String spaceId
+  );
+
+  @GET("/spaces/{spaceId}/environments")
+  Flowable<CMAArray<CMAEnvironment>> fetchAll(
+      @Path("spaceId") String spaceId,
+      @QueryMap Map<String, String> query
   );
 
   @GET("/spaces/{spaceId}/environments/{environmentId}")
