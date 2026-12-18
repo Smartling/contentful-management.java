@@ -358,6 +358,22 @@ class EnvironmentsTests {
     }
 
     @test
+    fun testFetchAllWithQuery() {
+        val responseBody = TestUtils.fileToString("environments_get_all.json")
+        server!!.enqueue(MockResponse().setResponseCode(200).setBody(responseBody))
+
+        val query = hashMapOf("limit" to "100", "skip" to "200")
+        val result = client!!.environments().fetchAll("spaceid", query)
+
+        assertEquals(6, result.items.size)
+        val request = server!!.takeRequest()
+        assertEquals("GET", request.method)
+        assertEquals("/spaces/spaceid/environments", request.requestUrl.encodedPath())
+        assertEquals("100", request.requestUrl.queryParameter("limit"))
+        assertEquals("200", request.requestUrl.queryParameter("skip"))
+    }
+
+    @test
     fun testFetchAllWithConfiguredSpaceAndEnvironment() {
         val responseBody = TestUtils.fileToString("environments_get_all.json")
         server!!.enqueue(MockResponse().setResponseCode(200).setBody(responseBody))
